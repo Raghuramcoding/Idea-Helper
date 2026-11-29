@@ -7,7 +7,7 @@ Standalone, runnable HTML prototypes for project ideas, organized by category an
 - Batch 1: the first quarter of each category, rounded down — 4,991 examples.
 - Batch 2: the next 4,993 ideas, allocated proportionally across categories.
 - Batch 3: all remaining ideas — 9,996 examples.
-- Total: all 19,980 ideas now have examples.
+- Total: all 19,980 ideas in the original 19-theme collection have examples. The ten newer prompts in Counterfactuals and Hidden Worlds do not yet have standalone example pages.
 
 | Category | Batch 1 | Batch 2 | Batch 3 | Total |
 | --- | ---: | ---: | ---: | ---: |

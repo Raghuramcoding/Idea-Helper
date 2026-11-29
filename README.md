@@ -2,7 +2,7 @@
 
 Idea Orbit is a field-guide-inspired project generator for hackathons, events, and brainstorming sessions. Spin a colorful wheel to get a random project prompt, or choose a theme first to get an idea from a specific area. Each prompt includes a short description and a suggested first step to help you start building.
 
-The wheel covers nineteen themes, including climate, health, learning, community, productivity, video games, art and design, music, travel, science, pets, sports, photography, robotics, home projects, and the outdoors. It includes 19,980 built-in ideas. The complete collection is available in [`idea-library.html`](./idea-library.html), and the app works without an internet connection or an AI service.
+The wheel covers 21 themes, including the unusual **Counterfactuals** and **Hidden Worlds** collections alongside climate, health, learning, art, science, and more. It includes 19,990 built-in ideas. The complete collection is available in [`idea-library.html`](./idea-library.html), and the app works without an internet connection or an AI service.
 
 ## Run it
 
@@ -24,10 +24,12 @@ Install the development dependencies with `npm install`, then run `npm test`. Th
 
 ## Features
 
-- Nineteen themes with 19,980 built-in project prompts
+- 21 themes with 19,990 built-in project prompts
 - Animated spins that land on the theme used for the selected idea
 - Searchable idea library with category filters and paginated results
 - Random or theme-specific spins
 - Copy the selected idea to the clipboard
 - Responsive layout and reduced-motion support
 - 19,980 runnable project examples under [`Examples/`](./Examples/), organized by theme and idea
+
+The ten newest prompts in **Counterfactuals** and **Hidden Worlds** are available in the generator and library, but do not yet have standalone example pages.
