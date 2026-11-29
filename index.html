@@ -3,19 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#121b18">
-    <title>Idea Orbit — Find your next project</title>
+    <meta name="theme-color" content="#FFFAF0">
+    <title>Idea Helper — Project ideas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
     <style>
       :root {
-        color-scheme: dark;
+        color-scheme: light;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #121b18;
-        color: #f5f0e5;
+        background: #FFFAF0;
+        color: #292b30;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
-        --muted: #b2b8ab;
-        --lime: #f2b45b;
-        --panel: #172820;
+        --muted: #626b7d;
+        --lime: #557b86;
+        --panel: #f5f5f8;
       }
 
       * { box-sizing: border-box; }
@@ -24,12 +27,7 @@
         min-width: 320px;
         min-height: 100vh;
         margin: 0;
-        background:
-          radial-gradient(ellipse at 14% 12%, #35483b 0, transparent 35%),
-          radial-gradient(ellipse at 88% 76%, #293b34 0, transparent 34%),
-          radial-gradient(#f2b45b12 .7px, transparent .9px),
-          #121b18;
-        background-size: auto, auto, 28px 28px, auto;
+        background: #FFFAF0;
       }
 
       button, input, select { font: inherit; }
@@ -46,16 +44,16 @@
         align-items: center;
       }
 
-      .topbar { justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid #ffffff20; }
+      .topbar { justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid #18251f16; }
       .brand { gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
       .brand-mark { display: inline-grid; width: 31px; height: 31px; place-items: center; border: 1px solid #f2b45b66; border-radius: 50%; color: var(--lime); font-size: 19px; }
       .topbar-actions { display: flex; align-items: center; gap: 12px; }
 
       .library-open-button, .library-link, .library-close-button, .library-more {
-        border: 1px solid #ffffff27;
-        border-radius: 4px 13px 4px 13px;
-        background: #ffffff08;
-        color: #e4e6ed;
+        border: 1px solid #18251f20;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #18251f;
         cursor: pointer;
         font-size: 12px;
         font-weight: 700;
@@ -63,8 +61,8 @@
       }
 
       .library-open-button, .library-link { padding: 10px 13px; }
-      .library-link { border-color: #f2b45b66; color: var(--lime); }
-      .library-open-button:hover, .library-link:hover, .library-close-button:hover, .library-more:hover { background: #ffffff15; }
+      .library-link { border-color: #2f69524d; color: var(--lime); }
+      .library-open-button:hover, .library-link:hover, .library-close-button:hover, .library-more:hover { background: #edf3ef; }
 
       .status {
         gap: 8px;
@@ -85,29 +83,12 @@
 
       main { padding-top: 36px; }
       .intro {
-        display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
-        align-items: end;
-        column-gap: clamp(28px, 6vw, 78px);
         max-width: 1080px;
         margin: 0 auto 28px;
       }
 
-      .eyebrow {
-        display: flex;
-        grid-column: 1 / -1;
-        align-items: center;
-        gap: 10px;
-        margin: 0 0 13px;
-        color: var(--lime);
-        font-size: 11px;
-        font-weight: 750;
-        letter-spacing: .17em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::after { width: 44px; height: 1px; background: #f2b45b77; content: ""; }
-      .intro-main { grid-column: 1; }
+      .eyebrow { display: none; }
+      .intro-main { max-width: 760px; }
 
       h1 {
         margin: 0;
@@ -118,7 +99,7 @@
         line-height: 1.04;
       }
 
-      h1 em { color: var(--lime); font-weight: 500; }
+      h1 em { color: var(--lime); font-weight: 600; }
 
       .intro-copy {
         max-width: 500px;
@@ -128,18 +109,7 @@
         line-height: 1.7;
       }
 
-      .hero-note {
-        display: grid;
-        grid-column: 2;
-        grid-template-columns: 42px 1fr;
-        align-items: center;
-        gap: 14px;
-        min-height: 104px;
-        padding: 17px 19px;
-        border: 1px solid #ffffff20;
-        border-left: 3px solid var(--lime);
-        background: linear-gradient(135deg, #ffffff0a, #ffffff02);
-      }
+      .hero-note { display: none; }
 
       .hero-note-number {
         color: var(--lime);
@@ -192,33 +162,12 @@
         width: min(100%, 370px);
         aspect-ratio: 1;
         padding: 15px;
-        filter: drop-shadow(0 20px 30px #0006);
+        filter: none;
       }
 
-      .wheel-wrap::before {
-        position: absolute;
-        inset: 4px -10px;
-        border: 1px dashed #f2b45b88;
-        border-radius: 50%;
-        box-shadow: 0 0 0 8px #f2b45b08, 0 0 0 9px #f2b45b24;
-        content: "";
-        pointer-events: none;
-        transform: rotate(-18deg) scaleY(.94);
-      }
+      .wheel-wrap::before { display: none; }
 
-      .wheel-wrap::after {
-        position: absolute;
-        top: 10%;
-        right: 4%;
-        width: 13px;
-        height: 13px;
-        border: 3px solid #121b18;
-        border-radius: 50%;
-        background: var(--lime);
-        box-shadow: 0 0 0 5px #f2b45b20;
-        content: "";
-        pointer-events: none;
-      }
+      .wheel-wrap::after { display: none; }
 
       .pointer {
         position: absolute;
@@ -276,9 +225,9 @@
         max-width: 390px;
         margin-top: 15px;
         padding: 17px;
-        border: 1px solid #ffffff1d;
-        border-radius: 3px 17px 3px 17px;
-        background: #ffffff05;
+        border: 1px solid #18251f16;
+        border-radius: 12px;
+        background: #ffffff;
       }
 
       .control-label {
@@ -297,11 +246,11 @@
         width: 100%;
         min-height: 45px;
         padding: 0 40px 0 13px;
-        border: 1px solid #ffffff28;
-        border-radius: 3px 12px 3px 12px;
+        border: 1px solid #18251f20;
+        border-radius: 8px;
         outline: none;
-        background: #172820;
-        color: #f5f0e5;
+        background: #ffffff;
+        color: #18251f;
       }
 
       select:focus-visible, button:focus-visible {
@@ -333,23 +282,15 @@
         min-height: 365px;
         overflow: hidden;
         padding: 26px;
-        border: 1px solid #fff5dc;
-        border-radius: 3px 26px 3px 26px;
-        background: linear-gradient(145deg, #f5edd9, #e6d9bb);
+        border: 1px solid #18251f16;
+        border-radius: 12px;
+        background: #ffffff;
         color: #1a2821;
-        box-shadow: 0 22px 60px #0003, 5px 5px 0 #f2b45b1a;
+        box-shadow: 0 12px 30px #18251f0d;
       }
 
       .result-card::before {
-        position: absolute;
-        top: -50px;
-        right: -44px;
-        width: 142px;
-        height: 142px;
-        border: 1px dashed #b66f2555;
-        border-radius: 50%;
-        content: "";
-        pointer-events: none;
+        display: none;
       }
 
       .result-heading { position: relative; justify-content: space-between; gap: 12px; }
@@ -385,9 +326,9 @@
       .idea-item {
         position: relative;
         padding: 17px;
-        border: 1px solid #26382c20;
-        border-radius: 3px 14px 3px 14px;
-        background: #fffaf0a6;
+        border: 1px solid #18251f14;
+        border-radius: 8px;
+        background: #f7f8f5;
       }
 
       .idea-title {
@@ -437,17 +378,16 @@
       .copy-button:disabled { color: #7e887d; cursor: not-allowed; }
 
       .idea-count { color: #687365; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; }
-      .footer-note { margin: 30px 0 0; color: #929e92; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9px; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
 
       .library-dialog {
         width: min(940px, calc(100vw - 32px));
         max-width: none;
         max-height: calc(100dvh - 32px);
         padding: 24px;
-        border: 1px solid #ffffff20;
-        border-radius: 4px 24px 4px 24px;
-        background: #17231d;
-        color: #f5f0e5;
+        border: 1px solid #18251f16;
+        border-radius: 12px;
+        background: #f7f8f5;
+        color: #18251f;
         box-shadow: 0 24px 80px #0009;
       }
 
@@ -468,11 +408,11 @@
         width: 100%;
         min-height: 44px;
         padding: 0 13px;
-        border: 1px solid #ffffff20;
-        border-radius: 3px 12px 3px 12px;
+        border: 1px solid #18251f20;
+        border-radius: 8px;
         outline: none;
-        background: #203229;
-        color: #f5f0e5;
+        background: #ffffff;
+        color: #18251f;
       }
 
       .library-search:focus-visible, .library-theme:focus-visible {
@@ -485,9 +425,9 @@
 
       .library-card {
         padding: 14px;
-        border: 1px solid #fff5dc;
-        border-radius: 3px 14px 3px 14px;
-        background: linear-gradient(145deg, #f5edd9, #e6d9bb);
+        border: 1px solid #18251f16;
+        border-radius: 8px;
+        background: #ffffff;
         color: #17271f;
       }
 
@@ -547,98 +487,174 @@
         *, *::before, *::after { scroll-behavior: auto !important; }
         #wheel, .spin-button { transition-duration: .01ms; }
       }
+
+      :root {
+        color-scheme: light;
+        background: #FFFAF0;
+        color: #292b30;
+        font-family: "Varela Round", "Trebuchet MS", sans-serif;
+        --muted: #626b7d;
+        --lime: #557b86;
+        --panel: #f5f5f8;
+      }
+      body {
+        background: #FFFAF0;
+      }
+      .app { width: min(1040px, 100%); padding: 28px 34px 60px; }
+      .topbar { padding-bottom: 14px; border-bottom-color: #58677730; }
+      .brand { gap: 0; color: #303842; font-family: inherit; font-size: 21px; font-weight: 700; letter-spacing: -.025em; }
+      .brand-mark { display: none; }
+      .topbar-actions { gap: 0; }
+      .library-link { padding: 0; border: 0; background: transparent; color: #557b86; font-size: 14px; font-weight: 700; }
+      .library-link:hover { background: transparent; color: #355d68; text-decoration: underline; }
+      .library-open-button, .status, .eyebrow, .hero-note, .wheel-overline, .wheel-wrap, .wheel-hint { display: none; }
+      main { padding-top: clamp(56px, 10vh, 100px); }
+      .intro { max-width: 860px; margin: 0 auto 54px; }
+      .intro-main { max-width: 680px; }
+      .intro-main::after { display: block; width: 76px; height: 5px; margin-top: 21px; border-radius: 999px; background: linear-gradient(90deg, #557b86 0 52%, #c47b65 52%); content: ""; }
+      h1 { color: #303842; font-family: inherit; font-size: clamp(42px, 6vw, 68px); font-weight: 700; letter-spacing: -.035em; line-height: 1.12; }
+      h1 em { color: #b96f5b; font-weight: 700; }
+      .intro-copy { max-width: 560px; margin-top: 18px; font-size: 17px; line-height: 1.55; }
+      .workspace { grid-template-columns: minmax(210px, .34fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 90px); width: min(860px, 100%); }
+      .wheel-area { display: block; }
+      .controls { max-width: none; margin: 0; padding: 0; border: 0; background: transparent; }
+      .control-label { margin-bottom: 10px; color: #454b56; font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+      select { min-height: 48px; padding-left: 14px; border-color: #b9c3cf; border-radius: 10px; background: #f7f8fa; color: #303842; }
+      select:focus-visible, button:focus-visible { outline-color: #557b86; }
+      .spin-button { min-height: 50px; margin-top: 12px; border: 1px solid #496f7a; border-radius: 10px; background: #557b86; box-shadow: 0 2px 4px #20242a20; color: #ffffff; font-size: 15px; font-weight: 700; }
+      .spin-button:hover:not(:disabled) { transform: none; background: #426873; }
+      .spin-button:active:not(:disabled) { transform: none; box-shadow: none; }
+      .result-card { min-height: 0; padding: 24px; overflow: visible; border: 1px solid #c4cadd; border-radius: 14px; background: #eeedf8; box-shadow: 0 8px 22px #434b5b12; }
+      .result-heading h2 { color: #557b86; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: .01em; text-transform: none; }
+      .idea-list { margin-top: 26px; }
+      .idea-item { padding: 0; border: 0; background: transparent; }
+      .idea-category { padding: 0; border: 0; background: transparent; color: #b96f5b; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+      .idea-title { margin: 13px 0 12px; color: #303842; font-family: inherit; font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+      .idea-description { max-width: 580px; color: #454b56; font-size: 16px; line-height: 1.65; }
+      .idea-nudge { display: block; max-width: 580px; margin-top: 22px; padding-top: 17px; border-top: 1px solid #d4d7df; color: #646a78; font-size: 14px; line-height: 1.6; }
+      .nudge-icon { display: none; }
+      .idea-count { display: none; }
+      .result-actions { justify-content: flex-start; margin-top: 20px; }
+      .save-button, .copy-button { padding: 9px 13px; border: 1px solid #c6cbd3; border-radius: 9px; background: #e9edf2; color: #36434a; font-size: 14px; font-weight: 600; text-decoration: none; }
+      .save-button:hover:not(:disabled), .copy-button:hover:not(:disabled) { background: #dde5e9; }
+      .save-button:disabled { color: #646a78; cursor: default; }
+      .copy-button:disabled { display: none; }
+      .result-actions { gap: 10px; }
+      .saved-section { width: min(860px, 100%); margin: 68px auto 0; padding-top: 24px; border-top: 1px solid #bdc7d2; }
+      .saved-heading-row { display: flex; align-items: baseline; gap: 10px; }
+      .saved-heading-row h2 { margin: 0; color: #486f79; font-size: 24px; }
+      .saved-count { color: #557b86; font-size: 14px; }
+      .saved-status { min-height: 22px; margin: 8px 0 6px; color: #557b86; font-size: 14px; }
+      .saved-list { display: grid; gap: 10px; }
+      .saved-empty { margin: 0; padding: 14px 0; color: #646a78; }
+      .saved-item { display: flex; justify-content: space-between; gap: 20px; padding: 16px; border: 1px solid #e0c9bd; border-left: 4px solid #c47b65; border-radius: 12px; background: #f6ebe5; }
+      .saved-item h3 { margin: 5px 0; font-size: 18px; }
+      .saved-item p { margin: 4px 0 0; color: #454b56; font-size: 14px; line-height: 1.5; }
+      .saved-item .saved-category { color: #557b86; font-size: 13px; font-weight: 700; }
+      .remove-saved-button { flex: 0 0 auto; align-self: flex-start; padding: 7px 10px; border: 1px solid #c6cbd3; border-radius: 8px; background: #edf0f4; color: #454b56; cursor: pointer; font: inherit; font-size: 13px; }
+      .remove-saved-button:hover { background: #e0e6eb; }
+      .custom-idea-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 32px; padding: 22px; border: 1px solid #c1d5d1; border-radius: 14px; background: #e5f0ec; }
+      .custom-idea-form h3 { grid-column: 1 / -1; margin: 0; font-size: 20px; }
+      .custom-field { display: grid; gap: 6px; color: #454b56; font-size: 14px; font-weight: 600; }
+      .custom-field input, .custom-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #bac4d0; border-radius: 8px; background: #fbfbfd; color: #303842; font: inherit; font-weight: 400; }
+      .custom-field textarea { min-height: 84px; resize: vertical; }
+      .custom-field input:focus-visible, .custom-field textarea:focus-visible { outline: 2px solid #557b86; outline-offset: 2px; }
+      .custom-idea-form button { grid-column: 1 / -1; justify-self: start; padding: 10px 14px; border: 1px solid #496f7a; border-radius: 9px; background: #557b86; color: #fff; cursor: pointer; font: inherit; font-weight: 600; }
+      .custom-idea-form button:hover:not(:disabled) { background: #426873; }
+      .custom-idea-form button:disabled { cursor: not-allowed; opacity: .65; }
+      @media (max-width: 760px) {
+        .app { padding: 20px 22px 40px; }
+        main { padding-top: 58px; }
+        .intro { margin-bottom: 40px; }
+        .workspace { grid-template-columns: 1fr; gap: 34px; }
+        .result-card { padding: 22px; }
+        .saved-section { margin-top: 48px; }
+        .custom-idea-form { grid-template-columns: 1fr; }
+        .custom-idea-form h3, .custom-idea-form button { grid-column: 1; }
+      }
+      @media (max-width: 560px) {
+        .app { padding-right: 18px; padding-left: 18px; }
+        .topbar { align-items: center; }
+        main { padding-top: 48px; }
+        h1 { font-size: clamp(38px, 11vw, 54px); }
+      }
+      *, *::before, *::after { border-radius: 0 !important; }
     </style>
   </head>
   <body>
     <div class="app">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> idea orbit</div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Idea Helper</div>
         <div class="topbar-actions">
-          <button class="library-open-button" id="library-open" type="button" aria-haspopup="dialog" aria-controls="library-dialog">Browse idea library</button>
-          <a class="library-link" href="idea-library.html" aria-label="Open full idea library">Full library <span aria-hidden="true">↗</span></a>
-          <div class="status"><span class="status-dot" aria-hidden="true"></span> Field guide / active</div>
+          <a class="library-link" href="idea-library.html" aria-label="Open full idea library">Browse ideas</a>
         </div>
       </header>
 
-      <dialog class="library-dialog" id="library-dialog" aria-labelledby="library-heading">
-        <div class="library-header">
-          <div>
-            <p class="eyebrow">Find your next project</p>
-            <h2 class="library-heading" id="library-heading">Idea Library</h2>
-            <p class="library-description">Search the collection or browse by category. Choose an idea to explore it on the wheel.</p>
-          </div>
-          <button class="library-close-button" id="library-close" type="button" aria-label="Close idea library">Close</button>
-        </div>
-        <div class="library-filters">
-          <label class="visually-hidden" for="library-search">Search project ideas</label>
-          <input class="library-search" id="library-search" type="search" placeholder="Search titles, descriptions, or first steps">
-          <label class="visually-hidden" for="library-theme">Filter by category</label>
-          <select class="library-theme" id="library-theme">
-            <option value="all">All categories</option>
-          </select>
-        </div>
-        <p class="library-count" id="library-count" role="status" aria-live="polite"></p>
-        <div class="library-results" id="library-results"></div>
-        <button class="library-more" id="library-more" type="button">Show more ideas</button>
-      </dialog>
-
       <main>
         <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">Idea field guide <span aria-hidden="true">/</span> Volume 01</p>
           <div class="intro-main">
-            <h1 id="page-title">Stuck on what to <em>build?</em></h1>
-            <p class="intro-copy">Give the wheel a spin and get a project idea to kick off your next hackathon, side project, or big-brainstorm session.</p>
+            <h1 id="page-title">What would you like to make?</h1>
+            <p class="intro-copy">Choose a topic, or leave it on Any topic for a surprise.</p>
           </div>
-          <aside class="hero-note" aria-label="Idea Orbit field note">
-            <span class="hero-note-number" aria-hidden="true">01</span>
-            <div>
-              <p class="hero-note-label">THE WORKING THEORY</p>
-              <p class="hero-note-copy">Good ideas rarely arrive finished. Start with one strange little spark.</p>
-            </div>
-          </aside>
         </section>
 
         <section class="workspace" aria-label="Project idea generator">
           <div class="wheel-area">
-            <p class="wheel-overline"><strong>01 / Possibility engine</strong><span>19 directions</span></p>
-            <div class="wheel-wrap">
-              <span class="pointer" aria-hidden="true"></span>
-              <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="A wheel of project themes">
-                <g id="wheel-slices"></g>
-                <circle class="hub" cx="200" cy="200" r="31"></circle>
-                <path class="hub-star" d="M200 182l4.7 12.2L217 199l-12.3 4.8L200 216l-4.8-12.2L183 199l12.2-4.8z"></path>
-              </svg>
-            </div>
-            <p class="wheel-hint" id="wheel-hint">Spin through all the project themes.</p>
-
             <div class="controls">
-              <label class="control-label" for="theme-select">Pick a direction (or leave it to fate)</label>
+              <label class="control-label" for="theme-select">Pick a topic</label>
               <select id="theme-select" aria-label="Choose a project theme">
-                <option value="all">Surprise me — any theme</option>
+                <option value="all">Any topic</option>
               </select>
-              <button class="spin-button" id="spin-button" type="button">Spin for an idea <span aria-hidden="true">↗</span></button>
+              <button class="spin-button" id="spin-button" type="button">Get an idea</button>
             </div>
           </div>
 
           <section class="result-card" aria-labelledby="result-heading" aria-live="polite" aria-atomic="false">
             <div class="result-heading">
-              <h2 id="result-heading">Your next project</h2>
-              <span class="sparkle" aria-hidden="true">✳</span>
+              <h2 id="result-heading">Your idea</h2>
+              <span class="sparkle" aria-hidden="true"></span>
             </div>
             <div class="idea-list" id="idea-content">
               <article class="idea-item">
-                <span class="idea-category">READY WHEN YOU ARE</span>
-                <h3 class="idea-title">A good project starts as a question.</h3>
-                <p class="idea-description">Spin the wheel. See what question finds you.</p>
+                <h3 class="idea-title">Nothing yet</h3>
+                <p class="idea-description">Your next idea will show up here.</p>
               </article>
             </div>
             <div class="result-actions">
-              <button class="copy-button" id="copy-button" type="button" disabled>Copy idea</button>
-              <span class="idea-count" id="idea-count">14 themes to explore</span>
+              <button class="save-button" id="save-button" type="button" hidden>Save idea</button>
+              <button class="copy-button" id="copy-button" type="button" hidden>Copy idea</button>
             </div>
           </section>
         </section>
-        <p class="footer-note">Curiosity first. The map comes later.</p>
+
+        <section class="saved-section" aria-labelledby="saved-heading">
+          <div class="saved-heading-row">
+            <h2 id="saved-heading">Saved ideas</h2>
+            <span class="saved-count" id="saved-count"></span>
+          </div>
+          <p class="saved-status" id="saved-status" role="status" aria-live="polite"></p>
+          <div class="saved-list" id="saved-list"></div>
+          <form class="custom-idea-form" id="custom-idea-form">
+            <h3>Add your own idea</h3>
+            <label class="custom-field" for="custom-title">
+              Idea name
+              <input id="custom-title" name="title" type="text" maxlength="120" required>
+            </label>
+            <label class="custom-field" for="custom-theme">
+              Topic
+              <input id="custom-theme" name="theme" type="text" maxlength="60" placeholder="For example, Art" required>
+            </label>
+            <label class="custom-field" for="custom-description">
+              Description
+              <textarea id="custom-description" name="description" maxlength="500" required></textarea>
+            </label>
+            <label class="custom-field" for="custom-next-step">
+              First step
+              <textarea id="custom-next-step" name="nextStep" maxlength="500" required></textarea>
+            </label>
+            <button type="submit" id="add-custom-idea">Add to saved ideas</button>
+          </form>
+        </section>
       </main>
     </div>
 
@@ -20805,86 +20821,149 @@
         theme.ideas = ideas;
       });
 
-      const segmentAngle = 360 / themes.length;
-      const svgNamespace = "http://www.w3.org/2000/svg";
-      const wheel = document.querySelector("#wheel");
-      const slices = document.querySelector("#wheel-slices");
-      const wheelHint = document.querySelector("#wheel-hint");
+      const outdoorsIdeas = [
+        ["Trail Conditions Board", "Share recent trail reports, closures, water access, and shady spots along local routes.", "Pick one well-used trail and invite a few regulars to post dated updates."],
+        ["Borrow-a-Camp-Kit", "Help new campers borrow spare tents, stoves, and cooking gear from people nearby.", "List a few available items and agree on simple pickup and return rules."],
+        ["Backyard Night-Sky Map", "Point people to nearby dark spots for stargazing, with notes on access and light pollution.", "Map three public places and ask a local astronomy group to check the details."],
+        ["Park Nature Bingo", "Make a scavenger hunt that helps families notice birds, leaves, and textures without disturbing them.", "Create a 3-by-3 card based on things you can actually find in one local park."],
+        ["Park Cleanup Calendar", "Help volunteers organize short cleanups and see what supplies each visit needs.", "Choose one park, set two dates, and add a way to contact the organizer."],
+        ["Accessible Trail Notes", "Collect practical details about trail surfaces, slopes, benches, and nearby facilities.", "Document one familiar route and mark anything that still needs checking."]
+      ];
+
+      function getIdeasFor(theme) {
+        if (theme.name === "Outdoors") return outdoorsIdeas;
+        return theme.ideas.slice(0, 20).filter(([, description]) => (
+          !description.includes(" can use this ")
+          && !description.includes(" then ask what would make it more useful.")
+        ));
+      }
+
       const themeSelect = document.querySelector("#theme-select");
       const spinButton = document.querySelector("#spin-button");
+      const saveButton = document.querySelector("#save-button");
       const copyButton = document.querySelector("#copy-button");
       const ideaContent = document.querySelector("#idea-content");
-      const ideaCount = document.querySelector("#idea-count");
-      const libraryOpenButton = document.querySelector("#library-open");
-      const libraryCloseButton = document.querySelector("#library-close");
-      const libraryDialog = document.querySelector("#library-dialog");
-      const librarySearch = document.querySelector("#library-search");
-      const libraryThemeSelect = document.querySelector("#library-theme");
-      const libraryCount = document.querySelector("#library-count");
-      const libraryResults = document.querySelector("#library-results");
-      const libraryMoreButton = document.querySelector("#library-more");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let isSpinning = false;
-      let currentRotation = 0;
+      const savedList = document.querySelector("#saved-list");
+      const savedCount = document.querySelector("#saved-count");
+      const savedStatus = document.querySelector("#saved-status");
+      const customIdeaForm = document.querySelector("#custom-idea-form");
+      const addCustomIdeaButton = document.querySelector("#add-custom-idea");
+      const savedIdeasKey = "idea-helper:saved-ideas";
+      let storageAvailable = true;
+      let savedIdeas = [];
       let currentIdea = null;
-      const builtInIdeaCount = themes.reduce((count, theme) => count + theme.ideas.length, 0);
-      const allIdeas = themes.flatMap(theme => theme.ideas.map(idea => ({
-        theme,
-        idea,
-        searchableText: `${theme.name} ${idea.join(" ")}`.toLocaleLowerCase()
-      })));
-      const libraryPageSize = 36;
-      let filteredIdeas = [];
-      let visibleIdeaCount = 0;
-
-      wheel.setAttribute("aria-label", `A wheel with ${themes.length} project themes`);
-      wheelHint.textContent = `${themes.length} themes and ${builtInIdeaCount} built-in ideas to explore.`;
-      ideaCount.textContent = `${themes.length} themes to explore`;
-
-      function pointAt(angle, radius) {
-        const radians = angle * Math.PI / 180;
-        return {
-          x: 200 + radius * Math.sin(radians),
-          y: 200 - radius * Math.cos(radians)
-        };
-      }
-
-      function addSvgElement(name, attributes, parent) {
-        const element = document.createElementNS(svgNamespace, name);
-        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
-        parent.append(element);
-        return element;
-      }
-
-      themes.forEach((theme, index) => {
-        const start = index * segmentAngle;
-        const end = start + segmentAngle;
-        const first = pointAt(start, 190);
-        const second = pointAt(end, 190);
-        addSvgElement("path", {
-          d: `M 200 200 L ${first.x} ${first.y} A 190 190 0 0 1 ${second.x} ${second.y} Z`,
-          fill: theme.color,
-          stroke: "#ffffff",
-          "stroke-opacity": ".78",
-          "stroke-width": "2"
-        }, slices);
-
-        const labelPoint = pointAt(start + segmentAngle / 2, 145);
-        const label = addSvgElement("text", {
-          x: labelPoint.x,
-          y: labelPoint.y,
-          class: "slice-label"
-        }, slices);
-        label.textContent = theme.wheelLabel ?? theme.name;
-
+      themes.forEach(theme => {
         const option = document.createElement("option");
         option.value = theme.name;
         option.textContent = theme.name;
         themeSelect.append(option);
-
-        const libraryOption = option.cloneNode(true);
-        libraryThemeSelect.append(libraryOption);
       });
+
+      function readSavedIdeas() {
+        try {
+          const storedIdeas = window.localStorage.getItem(savedIdeasKey);
+          if (storedIdeas === null) return [];
+
+          const parsedIdeas = JSON.parse(storedIdeas);
+          if (!Array.isArray(parsedIdeas) || parsedIdeas.some(idea => (
+            !idea
+            || typeof idea.theme !== "string"
+            || typeof idea.title !== "string"
+            || typeof idea.description !== "string"
+            || typeof idea.nextStep !== "string"
+          ))) {
+            throw new Error("Saved idea data has an invalid format.");
+          }
+          return parsedIdeas;
+        } catch {
+          storageAvailable = false;
+          savedStatus.textContent = "Saved ideas are unavailable. Check this site's browser storage settings.";
+          return [];
+        }
+      }
+
+      function persistSavedIdeas(nextIdeas) {
+        if (!storageAvailable) return false;
+        try {
+          window.localStorage.setItem(savedIdeasKey, JSON.stringify(nextIdeas));
+          savedIdeas = nextIdeas;
+          return true;
+        } catch {
+          storageAvailable = false;
+          savedStatus.textContent = "Changes couldn't be saved. Check browser storage settings or available space.";
+          updateSaveButton();
+          return false;
+        }
+      }
+
+      function isIdeaSaved(idea) {
+        return savedIdeas.some(savedIdea => (
+          savedIdea.theme === idea.theme && savedIdea.title === idea.title
+        ));
+      }
+
+      function updateSaveButton() {
+        const alreadySaved = currentIdea && isIdeaSaved(currentIdea);
+        saveButton.textContent = alreadySaved ? "Saved" : "Save idea";
+        saveButton.disabled = !storageAvailable || alreadySaved;
+      }
+
+      function renderSavedIdeas() {
+        savedList.replaceChildren();
+        savedCount.textContent = savedIdeas.length ? `(${savedIdeas.length})` : "";
+
+        if (savedIdeas.length === 0) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.className = "saved-empty";
+          emptyMessage.textContent = "Ideas you save will stay in this browser.";
+          savedList.append(emptyMessage);
+          return;
+        }
+
+        for (const idea of savedIdeas) {
+          const item = document.createElement("article");
+          item.className = "saved-item";
+
+          const content = document.createElement("div");
+          const category = document.createElement("span");
+          category.className = "saved-category";
+          category.textContent = idea.theme;
+
+          const title = document.createElement("h3");
+          title.textContent = idea.title;
+
+          const description = document.createElement("p");
+          description.textContent = idea.description;
+
+          const nextStep = document.createElement("p");
+          nextStep.textContent = `First step: ${idea.nextStep}`;
+
+          const removeButton = document.createElement("button");
+          removeButton.className = "remove-saved-button";
+          removeButton.type = "button";
+          removeButton.textContent = "Remove";
+          removeButton.disabled = !storageAvailable;
+          removeButton.setAttribute("aria-label", `Remove ${idea.title}`);
+          removeButton.addEventListener("click", () => {
+            const remainingIdeas = savedIdeas.filter(savedIdea => (
+              savedIdea.theme !== idea.theme || savedIdea.title !== idea.title
+            ));
+            if (persistSavedIdeas(remainingIdeas)) {
+              renderSavedIdeas();
+              savedStatus.textContent = "Idea removed from your saved list.";
+              updateSaveButton();
+            }
+          });
+
+          content.append(category, title, description, nextStep);
+          item.append(content, removeButton);
+          savedList.append(item);
+        }
+      }
+
+      savedIdeas = readSavedIdeas();
+      addCustomIdeaButton.disabled = !storageAvailable;
+      renderSavedIdeas();
 
       function renderIdea(theme, idea) {
         currentIdea = {
@@ -20900,7 +20979,7 @@
 
         const category = document.createElement("span");
         category.className = "idea-category";
-        category.textContent = `${theme.name.toUpperCase()} IDEA`;
+        category.textContent = theme.name;
 
         const title = document.createElement("h3");
         title.className = "idea-title";
@@ -20910,130 +20989,69 @@
         description.className = "idea-description";
         description.textContent = idea[1];
 
-        const nudge = document.createElement("div");
+        const nudge = document.createElement("p");
         nudge.className = "idea-nudge";
-        const icon = document.createElement("span");
-        icon.className = "nudge-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = "✦";
-        const nudgeText = document.createElement("span");
-        nudgeText.textContent = `First step: ${idea[2]}`;
-        nudge.append(icon, nudgeText);
+        nudge.textContent = `First step: ${idea[2]}`;
 
         card.append(category, title, description, nudge);
         ideaContent.replaceChildren(card);
-        ideaCount.textContent = `${theme.ideas.length} ideas in ${theme.name}`;
+        saveButton.hidden = false;
+        updateSaveButton();
         copyButton.textContent = "Copy idea";
-        copyButton.disabled = false;
+        copyButton.hidden = false;
       }
-
-      function renderLibrary(reset = true) {
-        if (reset) {
-          const query = librarySearch.value.trim().toLocaleLowerCase();
-          const selectedTheme = libraryThemeSelect.value;
-          filteredIdeas = allIdeas.filter(({ theme, searchableText }) => (
-            (selectedTheme === "all" || theme.name === selectedTheme)
-            && (!query || searchableText.includes(query))
-          ));
-          visibleIdeaCount = 0;
-          libraryResults.replaceChildren();
-        }
-
-        const page = filteredIdeas.slice(visibleIdeaCount, visibleIdeaCount + libraryPageSize);
-        for (const { theme, idea } of page) {
-          const card = document.createElement("article");
-          card.className = "library-card";
-
-          const category = document.createElement("span");
-          category.className = "library-card-category";
-          category.textContent = theme.name;
-
-          const title = document.createElement("h3");
-          title.className = "library-card-title";
-          title.textContent = idea[0];
-
-          const description = document.createElement("p");
-          description.className = "library-card-description";
-          description.textContent = idea[1];
-
-          const firstStep = document.createElement("p");
-          firstStep.className = "library-card-step";
-          firstStep.textContent = `First step: ${idea[2]}`;
-
-          card.append(category, title, description, firstStep);
-          libraryResults.append(card);
-        }
-
-        const firstNewCard = !reset && page.length > 0 ? libraryResults.children[visibleIdeaCount] : null;
-        visibleIdeaCount += page.length;
-        if (filteredIdeas.length === 0) {
-          const emptyMessage = document.createElement("p");
-          emptyMessage.className = "library-empty";
-          emptyMessage.textContent = "No ideas found. Try another search or category.";
-          libraryResults.replaceChildren(emptyMessage);
-        }
-        libraryCount.textContent = `Showing ${visibleIdeaCount.toLocaleString()} of ${filteredIdeas.length.toLocaleString()} ideas`;
-        libraryMoreButton.hidden = visibleIdeaCount >= filteredIdeas.length;
-        firstNewCard?.scrollIntoView({ block: "start" });
-      }
-
-      libraryOpenButton.addEventListener("click", () => {
-        libraryDialog.showModal();
-        renderLibrary();
-        librarySearch.focus();
-      });
-
-      libraryCloseButton.addEventListener("click", () => libraryDialog.close());
-      librarySearch.addEventListener("input", () => renderLibrary());
-      libraryThemeSelect.addEventListener("change", () => renderLibrary());
-      libraryMoreButton.addEventListener("click", () => renderLibrary(false));
-      libraryDialog.addEventListener("click", event => {
-        if (event.target === libraryDialog) libraryDialog.close();
-      });
 
       function spin() {
-        if (isSpinning) return;
-
         const selectedTheme = themeSelect.value;
-        const selectedIndex = themes.findIndex(theme => theme.name === selectedTheme);
-        if (selectedTheme !== "all" && selectedIndex < 0) return;
-
-        const stopPosition = selectedTheme === "all"
-          ? Math.random() * 360
-          : (selectedIndex + 0.2 + Math.random() * 0.6) * segmentAngle;
-        const targetAngle = (360 - stopPosition) % 360;
-        const currentAngle = ((currentRotation % 360) + 360) % 360;
-        const alignment = (targetAngle - currentAngle + 360) % 360;
-        const nextRotation = currentRotation + 5 * 360 + alignment;
-
-        isSpinning = true;
-        spinButton.disabled = true;
-        themeSelect.disabled = true;
-        spinButton.textContent = "Spinning…";
-
-        const finishSpin = () => {
-          if (!isSpinning) return;
-          isSpinning = false;
-          currentRotation = nextRotation;
-          const landedPosition = ((360 - (currentRotation % 360)) % 360 + 360) % 360;
-          const landedIndex = Math.min(Math.floor(landedPosition / segmentAngle), themes.length - 1);
-          const landedTheme = themes[landedIndex];
-          const idea = landedTheme.ideas[Math.floor(Math.random() * landedTheme.ideas.length)];
-          renderIdea(landedTheme, idea);
-          spinButton.disabled = false;
-          themeSelect.disabled = false;
-          spinButton.innerHTML = 'Spin again <span aria-hidden="true">↗</span>';
-          wheel.removeEventListener("transitionend", finishSpin);
-        };
-
-        if (!reduceMotion.matches) {
-          wheel.addEventListener("transitionend", finishSpin);
-        }
-        wheel.style.transform = `rotate(${nextRotation}deg)`;
-        if (reduceMotion.matches) finishSpin();
+        const availableThemes = selectedTheme === "all"
+          ? themes
+          : themes.filter(theme => theme.name === selectedTheme);
+        const theme = availableThemes[Math.floor(Math.random() * availableThemes.length)];
+        const ideas = getIdeasFor(theme);
+        const idea = ideas[Math.floor(Math.random() * ideas.length)];
+        renderIdea(theme, idea);
       }
 
       spinButton.addEventListener("click", spin);
+
+      saveButton.addEventListener("click", () => {
+        if (!currentIdea || !storageAvailable || isIdeaSaved(currentIdea)) return;
+        if (persistSavedIdeas([currentIdea, ...savedIdeas])) {
+          renderSavedIdeas();
+          savedStatus.textContent = "Idea saved in this browser.";
+          updateSaveButton();
+        }
+      });
+
+      customIdeaForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!storageAvailable) return;
+
+        const formData = new FormData(customIdeaForm);
+        const customIdea = {
+          theme: String(formData.get("theme")).trim(),
+          title: String(formData.get("title")).trim(),
+          description: String(formData.get("description")).trim(),
+          nextStep: String(formData.get("nextStep")).trim()
+        };
+        if (Object.values(customIdea).some(value => !value)) {
+          savedStatus.textContent = "Fill in each field before adding your idea.";
+          return;
+        }
+        if (isIdeaSaved(customIdea)) {
+          savedStatus.textContent = "That idea is already in your saved list.";
+          return;
+        }
+
+        if (persistSavedIdeas([customIdea, ...savedIdeas])) {
+          renderSavedIdeas();
+          customIdeaForm.reset();
+          savedStatus.textContent = "Your idea was added to the saved list.";
+          updateSaveButton();
+        } else {
+          addCustomIdeaButton.disabled = true;
+        }
+      });
 
       copyButton.addEventListener("click", async () => {
         if (!currentIdea) return;
