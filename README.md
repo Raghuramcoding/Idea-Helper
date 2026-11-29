@@ -1,6 +1,6 @@
 # Idea Orbit
 
-Idea Orbit is a simple project-idea generator for hackathons, events, and brainstorming sessions. Spin a colorful wheel to get a random project prompt, or choose a theme first to get an idea from a specific area. Each prompt includes a short description and a suggested first step to help you start building.
+Idea Orbit is a field-guide-inspired project generator for hackathons, events, and brainstorming sessions. Spin a colorful wheel to get a random project prompt, or choose a theme first to get an idea from a specific area. Each prompt includes a short description and a suggested first step to help you start building.
 
 The wheel covers nineteen themes, including climate, health, learning, community, productivity, video games, art and design, music, travel, science, pets, sports, photography, robotics, home projects, and the outdoors. It includes 19,980 built-in ideas. The complete collection is available in [`idea-library.html`](./idea-library.html), and the app works without an internet connection or an AI service.
 
@@ -16,11 +16,11 @@ Open `index.html` in a modern web browser. No other files, installation, or buil
 4. Spin again whenever you want another prompt.
 5. Select **Browse idea library** to search and filter the full collection by category.
 
-Open `idea-library.html` to browse the standalone searchable collection. The **Idea library link** in the main app currently points to `about:blank` as a placeholder for a destination you will configure later.
+Open `idea-library.html` or select **Full library** in the main app to browse the standalone searchable collection. **Browse idea library** opens the same collection in a quick in-page dialog.
 
 ## Tests
 
-Install the development dependencies with `npm install`, then run `npm test`. The Playwright smoke tests cover the standalone library's search, category filtering, pagination, and empty state, plus the generator spin and placeholder link.
+Install the development dependencies with `npm install`, then run `npm test`. The Playwright smoke tests cover the standalone library's search, category filtering, pagination, and empty state, plus the generator spin, library navigation, and responsive layout.
 
 ## Features
 

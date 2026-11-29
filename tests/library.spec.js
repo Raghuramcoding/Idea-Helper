@@ -20,16 +20,21 @@ test("standalone library searches, filters, and paginates all ideas", async ({ p
   await page.getByRole("button", { name: "Show more ideas" }).click();
   await expect(page.getByRole("status")).toHaveText("Showing 72 of 1,065 ideas");
   await expect(page.locator(".card")).toHaveCount(72);
+  await expect(page.locator(".card").nth(36)).toBeInViewport({ ratio: 0.95 });
 
   await search.fill("no matching idea");
   await expect(page.getByRole("status")).toHaveText("Showing 0 of 0 ideas");
   await expect(page.getByText("No ideas found. Try another search or category.")).toBeVisible();
 });
 
-test("main app keeps the placeholder link and can spin for an idea", async ({ page }) => {
+test("main app opens the full library and can spin for an idea", async ({ page }) => {
   await page.goto(pathToFileURL(resolve("index.html")).href);
 
-  await expect(page.getByRole("link", { name: "Idea library link" })).toHaveAttribute("href", "about:blank");
+  await expect(page.getByRole("link", { name: "Open full idea library" })).toHaveAttribute("href", "idea-library.html");
+  await page.getByRole("link", { name: "Open full idea library" }).click();
+  await expect(page.getByRole("heading", { name: "Idea Library" })).toBeVisible();
+
+  await page.goto(pathToFileURL(resolve("index.html")).href);
   await page.getByRole("button", { name: /Spin for an idea/ }).click();
   await expect(page.locator(".idea-item")).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy idea" })).toBeEnabled();
@@ -37,6 +42,16 @@ test("main app keeps the placeholder link and can spin for an idea", async ({ pa
   await page.getByRole("button", { name: "Browse idea library" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Showing 36 of 19,980 ideas");
+  await page.getByRole("button", { name: "Show more ideas" }).click();
+  await expect(page.getByRole("status")).toHaveText("Showing 72 of 19,980 ideas");
+  await expect(page.locator(".library-card")).toHaveCount(72);
+  await expect(page.locator(".library-card").nth(36)).toBeInViewport({ ratio: 0.95 });
+});
+
+test("main app keeps its spin action visible at a laptop viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto(pathToFileURL(resolve("index.html")).href);
+  await expect(page.getByRole("button", { name: /Spin for an idea/ })).toBeInViewport({ ratio: 0.95 });
 });
 
 test("main app and standalone library fit a mobile viewport", async ({ page }) => {
