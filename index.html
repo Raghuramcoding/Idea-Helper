@@ -21033,6 +21033,14 @@
         }
       });
 
+      // "required" accepts spaces, so report blank fields the same way as empty ones.
+      for (const field of customIdeaForm.querySelectorAll("input, textarea")) {
+        field.addEventListener("input", () => {
+          const blank = field.value !== "" && field.value.trim() === "";
+          field.setCustomValidity(blank ? "Please fill out this field." : "");
+        });
+      }
+
       customIdeaForm.addEventListener("submit", event => {
         event.preventDefault();
         if (!storageAvailable) return;

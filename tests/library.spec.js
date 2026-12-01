@@ -127,6 +127,32 @@ test("custom ideas can be added, persist, and be removed", async ({ page }) => {
   await expect(page.locator(".saved-item")).toHaveCount(0);
 });
 
+test("blank custom idea fields are flagged, then accepted once filled", async ({ page }) => {
+  await page.goto(pathToFileURL(resolve("index.html")).href);
+  const fields = ["Idea name", "Topic", "Description", "First step"].map(label => page.getByLabel(label));
+
+  for (const field of fields) {
+    await field.fill("   ");
+    expect(await field.evaluate(element => element.validity.customError)).toBe(true);
+    expect(await field.evaluate(element => element.validationMessage)).toBe("Please fill out this field.");
+  }
+
+  await page.getByRole("button", { name: "Add to saved ideas" }).click();
+  await expect(page.locator(".saved-item")).toHaveCount(0);
+  await expect(fields[0]).toBeFocused();
+
+  const values = ["Neighborhood seed swap", "Gardening", "Help neighbors share extra seeds.", "Invite three neighbors to list seeds."];
+  for (const [index, field] of fields.entries()) {
+    await field.fill(values[index]);
+    expect(await field.evaluate(element => element.validity.customError)).toBe(false);
+  }
+
+  await page.getByRole("button", { name: "Add to saved ideas" }).click();
+  await expect(page.locator(".saved-item")).toHaveCount(1);
+  await expect(page.locator(".saved-item")).toContainText("Neighborhood seed swap");
+  await expect(page.getByRole("status")).toHaveText("Your idea was added to the saved list.");
+});
+
 test("main app and standalone library fit a mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
