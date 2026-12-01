@@ -14,6 +14,31 @@
 <section class="card" aria-labelledby="first-step-title"><h2 id="first-step-title">First step</h2><p>Create a small idea board for concert visitors around songwriting and test one practical task.</p></section>
 <p class="foot">This is a small, standalone prototype for exploring the idea. It runs locally in your browser and does not send entered data anywhere.</p>
 </main>
-<script>let seconds=0;let interval;let running=false;const time=document.querySelector('#practice-time');document.querySelector('#practice-toggle').addEventListener('click',event=>{running=!running;event.target.textContent=running?'Pause practice':'Resume practice';if(running){interval=setInterval(()=>{seconds++;time.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000)}else clearInterval(interval)});document.querySelector('#practice-focus').addEventListener('input',event=>{document.querySelector('#practice-message').textContent=event.target.value?'Focus: '+event.target.value:''})</script>
+<script>
+const time = document.querySelector('#practice-time'), toggle = document.querySelector('#practice-toggle');
+let elapsed = 0, startedAt = null, interval;
+function refreshTime() {
+  const runningMs = startedAt === null ? 0 : performance.now() - startedAt;
+  const seconds = Math.floor((elapsed + runningMs) / 1000);
+  time.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+}
+toggle.addEventListener('click', () => {
+  if (startedAt === null) {
+    startedAt = performance.now();
+    toggle.textContent = 'Pause practice';
+    interval = setInterval(refreshTime, 250);
+  } else {
+    elapsed += performance.now() - startedAt;
+    startedAt = null;
+    clearInterval(interval);
+    toggle.textContent = 'Resume practice';
+  }
+  refreshTime();
+});
+document.addEventListener('visibilitychange', refreshTime);
+document.querySelector('#practice-focus').addEventListener('input', event => {
+  document.querySelector('#practice-message').textContent = event.target.value ? 'Focus: ' + event.target.value : '';
+});
+</script>
 </body>
 </html>

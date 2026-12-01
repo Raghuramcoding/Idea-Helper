@@ -14,6 +14,36 @@
 <section class="card" aria-labelledby="first-step-title"><h2 id="first-step-title">First step</h2><p>Prototype one small level around card battle and the rhythm challenge mechanic, then playtest it with world explorers.</p></section>
 <p class="foot">This is a small, standalone prototype for exploring the idea. It runs locally in your browser and does not send entered data anywhere.</p>
 </main>
-<script>let timer;let score=0;document.querySelector('#start-game').addEventListener('click',()=>{clearInterval(timer);score=0;let left=10;document.querySelector('#game-score').textContent=score;document.querySelector('#time-left').textContent=left;document.querySelector('#tap-game').disabled=false;document.querySelector('#start-game').disabled=true;timer=setInterval(()=>{left--;document.querySelector('#time-left').textContent=left;if(left<=0){clearInterval(timer);document.querySelector('#tap-game').disabled=true;document.querySelector('#start-game').disabled=false;document.querySelector('#game-result').textContent='Round over — you scored '+score+'. Try again or change the rules.'}},1000)});document.querySelector('#tap-game').addEventListener('click',()=>{score++;document.querySelector('#game-score').textContent=score})</script>
+<script>
+const start = document.querySelector('#start-game'), tap = document.querySelector('#tap-game');
+const time = document.querySelector('#time-left'), points = document.querySelector('#game-score'), result = document.querySelector('#game-result');
+let interval, endsAt = null, score = 0;
+function refreshRound() {
+  if (endsAt === null) return;
+  const left = Math.max(0, Math.ceil((endsAt - performance.now()) / 1000));
+  time.textContent = left;
+  if (left > 0) return;
+  clearInterval(interval);
+  endsAt = null;
+  tap.disabled = true;
+  start.disabled = false;
+  result.textContent = 'Round over — you scored ' + score + '. Try again or change the rules.';
+}
+start.addEventListener('click', () => {
+  score = 0;
+  points.textContent = score;
+  result.textContent = '';
+  endsAt = performance.now() + 10000;
+  tap.disabled = false;
+  start.disabled = true;
+  refreshRound();
+  interval = setInterval(refreshRound, 1000);
+});
+tap.addEventListener('click', () => {
+  refreshRound();
+  if (endsAt !== null) points.textContent = ++score;
+});
+document.addEventListener('visibilitychange', refreshRound);
+</script>
 </body>
 </html>
