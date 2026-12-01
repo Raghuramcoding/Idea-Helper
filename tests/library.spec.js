@@ -17,10 +17,13 @@ test("standalone library searches, filters, and paginates all ideas", async ({ p
   await search.clear();
   await page.getByLabel("Filter by category").selectOption("Climate");
   await expect(page.getByRole("status")).toHaveText("Showing 36 of 1,065 ideas");
-  await page.getByRole("button", { name: "Show more ideas" }).click();
+  const moreButton = page.getByRole("button", { name: "Show more ideas" });
+  await moreButton.scrollIntoViewIfNeeded();
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  await moreButton.click();
   await expect(page.getByRole("status")).toHaveText("Showing 72 of 1,065 ideas");
   await expect(page.locator(".card")).toHaveCount(72);
-  await expect(page.locator(".card").nth(36)).toBeInViewport({ ratio: 0.95 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
 
   await search.fill("no matching idea");
   await expect(page.getByRole("status")).toHaveText("Showing 0 of 0 ideas");

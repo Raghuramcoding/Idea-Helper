@@ -20207,7 +20207,6 @@
           card.append(categoryLabel, title, description, step);
           results.append(card);
         }
-        const firstNewCard = !reset && page.length > 0 ? results.children[visibleCount] : null;
         visibleCount += page.length;
         if (filteredIdeas.length === 0) {
           const emptyMessage = document.createElement("p");
@@ -20217,7 +20216,6 @@
         }
         count.textContent = `Showing ${visibleCount.toLocaleString()} of ${filteredIdeas.length.toLocaleString()} ideas`;
         moreButton.hidden = visibleCount >= filteredIdeas.length;
-        firstNewCard?.scrollIntoView({ block: "start" });
       }
 
       searchInput.addEventListener("input", () => render());
