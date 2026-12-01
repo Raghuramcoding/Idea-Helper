@@ -20896,6 +20896,11 @@
         }
       }
 
+      // Another tab may have changed the list since this page last read it.
+      function refreshSavedIdeas() {
+        if (storageAvailable) savedIdeas = readSavedIdeas();
+      }
+
       function isIdeaSaved(idea) {
         return savedIdeas.some(savedIdea => (
           savedIdea.theme === idea.theme && savedIdea.title === idea.title
@@ -20945,6 +20950,7 @@
           removeButton.disabled = !storageAvailable;
           removeButton.setAttribute("aria-label", `Remove ${idea.title}`);
           removeButton.addEventListener("click", () => {
+            refreshSavedIdeas();
             const remainingIdeas = savedIdeas.filter(savedIdea => (
               savedIdea.theme !== idea.theme || savedIdea.title !== idea.title
             ));
@@ -21014,7 +21020,15 @@
 
       spinButton.addEventListener("click", spin);
 
+      window.addEventListener("storage", event => {
+        if (event.key !== savedIdeasKey && event.key !== null) return;
+        refreshSavedIdeas();
+        renderSavedIdeas();
+        updateSaveButton();
+      });
+
       saveButton.addEventListener("click", () => {
+        refreshSavedIdeas();
         if (!currentIdea || !storageAvailable || isIdeaSaved(currentIdea)) return;
         if (persistSavedIdeas([currentIdea, ...savedIdeas])) {
           renderSavedIdeas();
@@ -21025,6 +21039,7 @@
 
       customIdeaForm.addEventListener("submit", event => {
         event.preventDefault();
+        refreshSavedIdeas();
         if (!storageAvailable) return;
 
         const formData = new FormData(customIdeaForm);
