@@ -20888,10 +20888,17 @@
           window.localStorage.setItem(savedIdeasKey, JSON.stringify(nextIdeas));
           savedIdeas = nextIdeas;
           return true;
-        } catch {
+        } catch (error) {
+          if (error.name === "QuotaExceededError") {
+            savedStatus.textContent = "Changes couldn't be saved. Free some space or remove a saved idea, then try again.";
+            return false;
+          }
+
           storageAvailable = false;
-          savedStatus.textContent = "Changes couldn't be saved. Check browser storage settings or available space.";
+          savedStatus.textContent = "Changes couldn't be saved. Check this site's browser storage settings.";
+          addCustomIdeaButton.disabled = true;
           updateSaveButton();
+          renderSavedIdeas();
           return false;
         }
       }
@@ -21048,8 +21055,6 @@
           customIdeaForm.reset();
           savedStatus.textContent = "Your idea was added to the saved list.";
           updateSaveButton();
-        } else {
-          addCustomIdeaButton.disabled = true;
         }
       });
 
