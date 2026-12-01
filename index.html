@@ -20882,11 +20882,14 @@
         }
       }
 
-      function persistSavedIdeas(nextIdeas) {
+      function persistSavedIdeas(updater) {
         if (!storageAvailable) return false;
         try {
-          window.localStorage.setItem(savedIdeasKey, JSON.stringify(nextIdeas));
-          savedIdeas = nextIdeas;
+          const latest = readSavedIdeas();
+          if (!storageAvailable) return false;
+          const next = updater(latest);
+          window.localStorage.setItem(savedIdeasKey, JSON.stringify(next));
+          savedIdeas = next;
           return true;
         } catch {
           storageAvailable = false;
@@ -20948,7 +20951,7 @@
             const remainingIdeas = savedIdeas.filter(savedIdea => (
               savedIdea.theme !== idea.theme || savedIdea.title !== idea.title
             ));
-            if (persistSavedIdeas(remainingIdeas)) {
+            if (persistSavedIdeas(list => list.filter(s => s.theme !== idea.theme || s.title !== idea.title))) {
               renderSavedIdeas();
               savedStatus.textContent = "Idea removed from your saved list.";
               updateSaveButton();
@@ -21016,7 +21019,7 @@
 
       saveButton.addEventListener("click", () => {
         if (!currentIdea || !storageAvailable || isIdeaSaved(currentIdea)) return;
-        if (persistSavedIdeas([currentIdea, ...savedIdeas])) {
+        if (persistSavedIdeas(list => [currentIdea, ...list])) {
           renderSavedIdeas();
           savedStatus.textContent = "Idea saved in this browser.";
           updateSaveButton();
@@ -21043,7 +21046,7 @@
           return;
         }
 
-        if (persistSavedIdeas([customIdea, ...savedIdeas])) {
+        if (persistSavedIdeas(list => [customIdea, ...list])) {
           renderSavedIdeas();
           customIdeaForm.reset();
           savedStatus.textContent = "Your idea was added to the saved list.";
@@ -21066,6 +21069,14 @@
           window.setTimeout(() => { copyButton.textContent = "Copy idea"; }, 2200);
         }
       });
+
+      window.addEventListener("storage", event => {
+        if (event.key !== savedIdeasKey) return;
+        savedIdeas = readSavedIdeas();
+        renderSavedIdeas();
+        updateSaveButton();
+      });
+
     </script>
   </body>
 </html>
