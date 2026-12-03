@@ -20899,10 +20899,17 @@
           window.localStorage.setItem(savedIdeasKey, JSON.stringify(next));
           savedIdeas = next;
           return true;
-        } catch {
+        } catch (error) {
+          if (error.name === "QuotaExceededError") {
+            savedStatus.textContent = "Changes couldn't be saved. Free some space or remove a saved idea, then try again.";
+            return false;
+          }
+
           storageAvailable = false;
-          savedStatus.textContent = "Changes couldn't be saved. Check browser storage settings or available space.";
+          savedStatus.textContent = "Changes couldn't be saved. Check this site's browser storage settings.";
+          addCustomIdeaButton.disabled = true;
           updateSaveButton();
+          renderSavedIdeas();
           return false;
         }
       }
@@ -21034,6 +21041,14 @@
         }
       });
 
+      // "required" accepts spaces, so report blank fields the same way as empty ones.
+      for (const field of customIdeaForm.querySelectorAll("input, textarea")) {
+        field.addEventListener("input", () => {
+          const blank = field.value !== "" && field.value.trim() === "";
+          field.setCustomValidity(blank ? "Please fill out this field." : "");
+        });
+      }
+
       customIdeaForm.addEventListener("submit", event => {
         event.preventDefault();
         if (!storageAvailable) return;
@@ -21059,8 +21074,6 @@
           customIdeaForm.reset();
           savedStatus.textContent = "Your idea was added to the saved list.";
           updateSaveButton();
-        } else {
-          addCustomIdeaButton.disabled = true;
         }
       });
 
